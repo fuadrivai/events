@@ -12,6 +12,7 @@
     </x-slot>
 
     @php($initialFrameMode = old('frame_mode', $photoEvent->frame_mode ?: ($photoEvent->template_path ? 'template' : 'classic')))
+    @php($schoolLogoUrl = asset('assets/images/logo.png') . '?v=' . md5_file(public_path('assets/images/logo.png')))
 
     <div class="min-h-screen bg-[#f7f8fa] px-4 py-8 sm:px-6 lg:px-8">
         <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -225,7 +226,7 @@
                         <img id="template-editor-image"
                             @if ($photoEvent->template_path) src="{{ route('dashboard.photo-events.template', $photoEvent) }}" @endif
                             alt="" class="pointer-events-none absolute inset-0 z-20 h-full w-full object-fill {{ $photoEvent->template_path ? '' : 'hidden' }}">
-                        <img id="layout-item-logo" data-layout-element="logo" src="{{ asset('assets/images/logo.png') }}" alt="Logo sekolah"
+                        <img id="layout-item-logo" data-layout-element="logo" src="{{ $schoolLogoUrl }}" alt="Logo sekolah"
                             class="layout-item absolute z-30 cursor-move select-none object-contain drop-shadow" draggable="false">
                         <div id="layout-item-school" data-layout-element="school" class="layout-item absolute z-30 cursor-move select-none whitespace-nowrap font-bold uppercase text-white drop-shadow-lg" style="overflow:hidden">Nama sekolah</div>
                         <div id="layout-item-title" data-layout-element="title" class="layout-item absolute z-30 cursor-move select-none whitespace-nowrap font-extrabold uppercase text-white drop-shadow-lg" style="overflow:hidden">Judul event</div>
@@ -322,7 +323,7 @@
                             </div>
                             <div class="flex min-h-[58px] items-center gap-2 px-1 pb-2">
                                 <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
-                                    <img src="{{ asset('assets/images/logo.png') }}" alt="" class="h-full w-full object-contain">
+                                    <img src="{{ $schoolLogoUrl }}" alt="" class="h-full w-full object-contain">
                                 </span>
                                 <div class="min-w-0 flex-1">
                                     <p id="preview-label" class="truncate text-[7px] font-bold uppercase tracking-[.12em] text-amber-200">{{ old('camera_label', $photoEvent->camera_label) ?: 'Nama sekolah' }}</p>

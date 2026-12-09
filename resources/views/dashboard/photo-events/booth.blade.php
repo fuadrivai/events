@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+@php($schoolLogoUrl = asset('assets/images/logo.png') . '?v=' . md5_file(public_path('assets/images/logo.png')))
 
 <head>
     <meta charset="utf-8">
@@ -179,7 +180,7 @@
                 <a href="{{ route('dashboard.photo-events.index') }}"
                     class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-inner sm:h-10 sm:w-10"
                     aria-label="Kembali ke daftar photo event">
-                    <img id="booth-frame-logo" src="{{ asset('assets/images/logo.png') }}" alt="Logo Mutiara Harapan Islamic School"
+                    <img id="booth-frame-logo" src="{{ $schoolLogoUrl }}" alt="Logo Mutiara Harapan Islamic School"
                         class="h-full w-full object-contain">
                 </a>
                 <div class="min-w-0">
